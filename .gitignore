@@ -1,0 +1,14 @@
+### Java ###
+*.class
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+gen/
+
+### Mac OS ###
+.DS_Store
+
+### Project Specific ###
+config.properties

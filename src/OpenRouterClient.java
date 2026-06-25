@@ -17,9 +17,16 @@ public class OpenRouterClient {
     }
 
     public void sendPrompt(String prompt) {
+        // Converte a string de modelos separada por vírgula em um array JSON: ["modelo1", "modelo2"]
+        String modelsArrayJson = "[" + 
+            java.util.Arrays.stream(config.getModels().split(","))
+                .map(m -> "\"" + m.trim() + "\"")
+                .collect(java.util.stream.Collectors.joining(",")) + 
+            "]";
+
         String jsonPayload = String.format(Locale.US,
             "{" +
-            "\"model\": \"%s\"," +
+            "\"models\": %s," +
             "\"messages\": [" +
             "  {\"role\": \"system\", \"content\": \"%s\"}," +
             "  {\"role\": \"user\", \"content\": \"%s\"}" +
@@ -27,13 +34,18 @@ public class OpenRouterClient {
             "\"stream\": false," +
             "\"temperature\": %.1f," +
             "\"max_tokens\": %d," +
-            "\"provider\": {}" +
+            "\"provider\": {" +
+            "  \"sort\": {" +
+            "    \"by\": \"%s\"" +
+            "  }" +
+            "}" +
             "}",
-            config.getModel(),
+            modelsArrayJson,
             config.getSystemPrompt().replace("\"", "\\\""),
             prompt.replace("\"", "\\\""),
             config.getTemperature(),
-            config.getMaxTokens()
+            config.getMaxTokens(),
+            config.getSortBy()
         );
 
         HttpRequest request = HttpRequest.newBuilder()

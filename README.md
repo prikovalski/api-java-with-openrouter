@@ -35,7 +35,8 @@ Você pode personalizar o comportamento da IA e os testes nos seguintes locais:
 
 1.  **Prompts de Sistema e Parâmetros (`config.properties`)**:
     - `system.prompt`: Define como a IA deve se comportar (ex: "Você é um assistente útil").
-    - `model`: Altera o modelo de IA utilizado (ex: `google/gemini-pro-1.5`).
+    - `models`: Lista de modelos de IA separados por vírgula (ex: `arcee-ai/trinity-large-preview:free,nvidia/nemotron-3-nano-30b-a3b:free`).
+    - `sort.by`: Critério de escolha entre os modelos (ex: `price`, `throughput`, `latency`).
     - `temperature` e `max.tokens`: Ajustam a criatividade e o tamanho da resposta.
 
 2.  **Prompt de Consulta (`src/Main.java`)**:
